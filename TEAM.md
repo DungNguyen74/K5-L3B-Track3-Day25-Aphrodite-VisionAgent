@@ -36,9 +36,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## VuXuanBach-2A202603803
 
 - Vai trò: 2. Data & Probe Lead
-- Phần đã làm (file / commit): `submission/images/`, `submission/gold.jsonl`, `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/convention_probe.json`, `submission/converter.py`, mục 1–2 của `submission/report.md`
-- Điều đã hiểu được: TODO
-- Khó khăn và cách xử lý: TODO
+- Phần đã làm (file / commit): `submission/images/` (7 ảnh `probe`/`sweep`/`main`), `submission/gold.jsonl`, `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/convention_probe.json`, `submission/converter.py`, mục 1–2 của `submission/report.md`
+- Điều đã hiểu được: Cách chuẩn hóa ảnh (EXIF/PII) và gán gold box trước khi gọi model; vì sao phải đo thực tế quy ước tọa độ (`scale × order`) qua Convention Probe thay vì đoán; cách tính IoU, kiểm tra tính nhất quán prediction và khoảng tin cậy Wilson 95% cho mẫu nhỏ.
+- Khó khăn và cách xử lý: Gặp conflict ở `TEAM.md` khi rebase từ nhóm và phải đồng bộ lượt ghi chuỗi hash `raw_traces.jsonl`; đã xử lý bằng cách gộp sạch thông tin các thành viên, tách bước đo tọa độ bằng lưới pixel để gold box chính xác (probe đạt `mean_iou = 0.8619`) và xóa `submission/__pycache__` trước khi push.
 
 ## NguyenDuyManh-2A202603806
 
