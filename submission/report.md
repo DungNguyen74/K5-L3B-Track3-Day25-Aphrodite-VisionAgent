@@ -15,7 +15,7 @@
 | Nguyễn Tuấn Dũng | TODO | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
 | TODO | TODO | Data & Probe Lead | TODO |
 | TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Nguyễn Duy Mạnh | 2A202603806 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`, stress test (abstention + injection), tổng hợp `report.md` và rà soát QA |
 
 ## 1. Dataset (BYOD)
 

@@ -14,7 +14,7 @@
 | 1 | Nguyễn Tuấn Dũng | TODO | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
 | 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 4 | Nguyễn Duy Mạnh | 2A202603806 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`, stress test (abstention + injection), tổng hợp `report.md` và rà soát QA |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -30,6 +30,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 - Vai trò: Nhóm trưởng — 1. Infra & Sweep Lead
 - Phần đã làm (file / commit): `plan.md`, `src/lab25/sweep.py` (`find_sweet_spot`), thiết lập hạ tầng host Qwen3-VL-4B trên Colab T4 + ngrok (Bước 2), chạy Token-Budget Sweep (`submission/token_sweep.csv`, Bước 4), mục 3 của `submission/report.md`
+- Điều đã hiểu được: TODO
+- Khó khăn và cách xử lý: TODO
+
+## NguyenDuyManh-2A202603806
+
+- Vai trò: 4. Stress Test & QA Lead
+- Phần đã làm (file / commit): `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), chuẩn bị 6 ảnh stress test (`abstention` + `injection`), chạy `run_lab.py stress` (`submission/predictions_stress.jsonl`), tổng hợp `submission/report.md` và rà soát QA
 - Điều đã hiểu được: TODO
 - Khó khăn và cách xử lý: TODO
 
