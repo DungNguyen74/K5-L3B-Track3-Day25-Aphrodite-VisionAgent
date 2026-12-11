@@ -52,9 +52,18 @@ Bảng `mean_iou` của 6 giả thuyết (`scale × order`):
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Kết quả chạy `run_lab.py sweep` trên ảnh `sweep_damage.jpg` (cùng 1 prompt, 4 mức `max_pixels` tăng dần gửi qua `extra_body`, trích từ `submission/token_sweep.csv`):
+
+| `max_pixels` | `visual_tokens` | `latency_ms` | `peak_memory_mb` | `pred_box_norm1000` | `iou_damage` | `box_survived` | `trace_id` |
+|---:|---:|---:|---:|---|---:|---|---|
+| `100352` | 88 | 4262.1 | 2875.4 | `[270, 204, 357, 296]` | 0.5074 | True | `16f418246209465f` |
+| `200704` | 192 | 3937.7 | 2903.7 | `[272, 206, 350, 306]` | 0.6208 | True | `3e837e9e37a74b66` |
+| `401408` | 374 | 4100.7 | 2953.3 | `[267, 202, 347, 299]` | 0.5721 | True | `b789f3157f984469` |
+| `802816` | 768 | 5215.9 | 3074.1 | `[267, 205, 337, 292]` | 0.5712 | True | `28d79eee426a44ab` |
+
+- **Quan hệ `max_pixels` → `visual_tokens` / `latency_ms` / `peak_memory_mb`:** Khi tăng gấp đôi ngân sách pixel qua từng bậc, số `visual_tokens` thực tế (lưới patch 16 × merge 2 = 32 px/chiều) tăng gần tuyến tính: `88 → 192 → 374 → 768` token. Bộ nhớ VRAM đỉnh tăng đơn điệu từ `2875.4 MB` lên `3074.1 MB` (+198.7 MB) và không gặp OOM trên Colab T4 (4-bit NF4). Độ trễ nằm quanh `3.9–4.3 s` ở 3 mức đầu (mức đầu `4262.1 ms` cao nhẹ hơn `200704` do biến động warm-up/tạo token đầu) và tăng rõ lên `5215.9 ms` ở mức `802816`.
+- **Sweet spot:** **`max_pixels = 100352`** (mức thấp nhất mà box hư hại còn sống với `IoU = 0.5074 ≥ 0.5`, dùng chỉ 88 visual tokens và 2875.4 MB VRAM). Ngoài ra, nếu ưu tiên biên an toàn cao hơn ngưỡng 0.5, mức `200704` đạt IoU cao nhất (`0.6208`) trong khi chỉ tốn `192` visual tokens và latency thấp nhất (`3937.7 ms`); tăng tiếp lên `401408` hay `802816` không cải thiện IoU (`0.5721` và `0.5712`) nhưng tốn thêm tài nguyên.
+- **Cấu hình áp dụng thực tế:** Sweet spot là cấu hình nhóm khuyến nghị từ kết quả sweep; `main` và `stress` không gửi `max_pixels`, nên các prediction đó chạy ở mức mặc định của notebook (`DEFAULT_MAX_PIXELS = 401408`).
 
 ## 4. Region IoU & Decision Accuracy
 
