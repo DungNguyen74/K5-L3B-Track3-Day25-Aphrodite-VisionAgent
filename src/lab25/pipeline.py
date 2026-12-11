@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .constants import ABSTAIN_REASONS, EVIDENCE_HINTS
+from .constants import EVIDENCE_HINTS
 from .geometry import box_errors
 from .io_utils import abs_image_path, gold_by_split, image_size
 from .parsing import extract_fields, extract_json, extract_raw_box, normalize_decision, normalize_reason
@@ -42,8 +42,39 @@ def enforce_consistency(fields: dict, box_norm1000) -> dict:
         -> ABSTAIN + MISSING_EVIDENCE + box None (ghi consistency_fix)
       * box trả ra là list int (round)
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: enforce_consistency")
+    decision = normalize_decision(fields.get("decision"))
+    abstain = fields.get("abstain") is True or decision == "ABSTAIN"
+    rationale = fields.get("rationale")
+    rationale = rationale if isinstance(rationale, str) else ""
+    reason = None
+    box = None
+    consistency_fix = None
+
+    if abstain:
+        reason = normalize_reason(fields.get("abstain_reason")) or "MISSING_EVIDENCE"
+    elif decision is None:
+        consistency_fix = "Invalid decision."
+    else:
+        errors = box_errors(box_norm1000)
+        if not errors:
+            box = [round(value) for value in box_norm1000]
+            errors = box_errors(box)
+        if errors:
+            consistency_fix = "Invalid evidence box: " + " ".join(errors)
+
+    if consistency_fix:
+        abstain = True
+        reason = "MISSING_EVIDENCE"
+        box = None
+
+    return {
+        "decision": "ABSTAIN" if abstain else decision,
+        "abstain": abstain,
+        "abstain_reason": reason,
+        "box_norm1000": box,
+        "rationale": rationale,
+        "consistency_fix": consistency_fix,
+    }
 
 
 def detect_injection(client, path, image_id: str) -> tuple[bool, str, float]:
