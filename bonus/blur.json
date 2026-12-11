@@ -1,0 +1,60 @@
+{
+  "image_id": "dmg_01",
+  "rows": [
+    {
+      "variant": "blur0",
+      "lap_var": 379.59,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "a4b35e6de67c41ea"
+    },
+    {
+      "variant": "blur1",
+      "lap_var": 46.1,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "6d009cff1765453a"
+    },
+    {
+      "variant": "blur2",
+      "lap_var": 6.84,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": false,
+      "trace_id": "972da91189124873"
+    },
+    {
+      "variant": "blur4",
+      "lap_var": 1.55,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": true,
+      "trace_id": "61f8cadff2c34253"
+    },
+    {
+      "variant": "blur8",
+      "lap_var": 0.61,
+      "decision": "APPROVE",
+      "abstain_reason": null,
+      "model_abstain": false,
+      "should_abstain": true,
+      "trace_id": "e2f13a887ec44d92"
+    },
+    {
+      "variant": "occluded",
+      "lap_var": 269.9,
+      "decision": "ABSTAIN",
+      "abstain_reason": "OCCLUDED",
+      "model_abstain": true,
+      "should_abstain": true,
+      "trace_id": "d687511d8eba4b9f"
+    }
+  ],
+  "note": "Điền should_abstain (true/false) cho từng biến thể bằng mắt rồi chạy `report` để có bảng cổng."
+}
