@@ -1,7 +1,7 @@
 {
   "group_name": "Aphrodite",
   "members": [
-    {"name": "Nguyễn Tuấn Dũng", "student_id": "TODO", "role": "Infra & Sweep Lead"},
+    {"name": "Nguyễn Tuấn Dũng", "student_id": "2A202603859", "role": "Infra & Sweep Lead"},
     {"name": "Vũ Xuân Bách", "student_id": "2A202603803", "role": "Data & Probe Lead"},
     {"name": "Đỗ Triệu Đức Phương", "student_id": "2A202603843", "role": "Core Pipeline Lead"},
     {"name": "Nguyễn Duy Mạnh", "student_id": "2A202603806", "role": "Stress Test & QA Lead"}

@@ -11,7 +11,7 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | Nguyễn Tuấn Dũng | TODO | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
+| 1 | Nguyễn Tuấn Dũng | 2A202603859 | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
 | 2 | Vũ Xuân Bách | 2A202603803 | Data & Probe Lead | Chuẩn bị 13 ảnh BYOD, che PII, gán nhãn `gold.jsonl` (Bước 1); hoàn thiện `src/lab25/geometry.py` (kể cả `wilson_ci`), `src/lab25/probe.py`; chạy Convention Probe & hoàn thiện `submission/converter.py` (Bước 3); mục 1–2 của `submission/report.md` |
 | 3 | Đỗ Triệu Đức Phương | 2A202603843 | Core Pipeline Lead | Viết `enforce_consistency`, `norm1000_to_pixels` và `draw_overlay`; hỗ trợ kiểm tra box; phụ trách chạy `main`, tạo overlay và viết mục 4 (IoU/Decision), mục 7 (ca chữ viết tay) của báo cáo |
 | 4 | Nguyễn Duy Mạnh | 2A202603806 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`, stress test (abstention + injection), tổng hợp `report.md` và rà soát QA |
@@ -26,7 +26,7 @@ INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
 Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
 
-## NguyenTuanDung-TODO
+## NguyenTuanDung-2A202603859
 
 - Vai trò: Nhóm trưởng — 1. Infra & Sweep Lead
 - Phần đã làm (file / commit): `plan.md`, `src/lab25/sweep.py` (`find_sweet_spot`), thiết lập hạ tầng host Qwen3-VL-4B trên Colab T4 + ngrok (Bước 2), chạy Token-Budget Sweep (`submission/token_sweep.csv`, Bước 4), mục 3 của `submission/report.md`
