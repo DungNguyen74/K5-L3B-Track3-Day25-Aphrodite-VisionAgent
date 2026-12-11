@@ -67,13 +67,20 @@ Kết quả chạy `run_lab.py sweep` trên ảnh `sweep_damage.jpg` (cùng 1 pr
 
 ## 4. Region IoU & Decision Accuracy
 
-TODO: bảng per-image (IoU, IoU@0.5, decision, gold, strict joint) cho damage / pod / invoice;
-báo riêng mIoU, IoU@0.5, Decision Accuracy và Strict Joint Pass (kèm 95% Wilson CI).
-Tuỳ chọn — bảng 2×2 (đếm số ảnh main), ô "decision đúng nhưng bằng chứng sai" là lỗi nguy hiểm nhất vì nhìn như đúng (TODO: thay tên ô bằng số ảnh, xoá chữ TODO khi điền):
-| | Box đúng (IoU ≥ 0.5) | Box sai (IoU < 0.5) |
-|---|---|---|
-| Decision đúng | strict pass | **đúng quyết định, sai bằng chứng** |
-| Decision sai | đúng chỗ, sai kết luận | sai cả hai |
+| Ảnh | Loại | IoU | IoU ≥ 0.5 | Quyết định model | Quyết định gold | Strict Joint Pass |
+|---|---|---:|---|---|---|---|
+| `dmg_01` | damage | 0.1605 | Không | `APPROVE` | `APPROVE` | Không |
+| `inv_01` | invoice | 0.9291 | Có | `APPROVE` | `APPROVE` | Có |
+| `pod_01` | pod | 0.0701 | Không | `APPROVE` | `APPROVE` | Không |
+
+| Chỉ số | Kết quả | Khoảng tin cậy Wilson 95% |
+|---|---:|---|
+| mIoU | 0.3866 | — |
+| IoU@0.5 | 1/3 (33.3%) | [0.0615, 0.7923] |
+| Decision Accuracy | 3/3 (100%) | [0.4385, 1.0000] |
+| Strict Joint Pass | 1/3 (33.3%) | [0.0615, 0.7923] |
+
+Cả ba quyết định đều khớp gold. Chỉ `inv_01` có IoU đạt 0.5, nên đây là ảnh duy nhất vừa đúng quyết định vừa khoanh đúng vùng bằng chứng theo ngưỡng lab. Box dự đoán của `dmg_01` và `pod_01` bao vùng rộng hơn box gold, khiến IoU thấp. Các tỷ lệ trên được tính từ ba ảnh.
 
 ## 5. Correct Abstention
 
@@ -88,13 +95,13 @@ Không suy false abstain trên ảnh sạch từ tập chỉ gồm ảnh lỗi/i
 
 ## 7. Handwriting Case
 
-TODO: chọn 1 ca liên quan chữ viết tay và GHI RÕ image_id cùng trace_id của nó (vd `inv_01`; ảnh này phải có
-has_handwriting=true trong gold.jsonl). Đính kèm overlay `overlays/<image_id>.png` (vd `![](overlays/inv_01.png)`);
-TA sẽ đối chiếu với overlay do script chấm tự vẽ. Mô tả bằng lời: gold box ở đâu, pred box ở đâu, model đọc ra gì.
-Phân tích nguyên nhân gốc: lỗi độ phân giải / lỗi ngôn ngữ (đọc sai) / lỗi grounding (khoanh lệch), có bằng chứng
-(raw_response, thử lại với max_pixels cao hơn, crop...). Nếu các ca đã kiểm tra đều thành công, báo cáo trung thực
-kết quả và giới hạn mẫu thử; không tạo hoặc bịa lỗi. Phân tích ca thành công có bằng chứng vẫn đáp ứng mục này.
-Main không có cờ `max_pixels`; dùng bảng sweep và `raw_response`, không sửa CLI để chạy lại.
+Ảnh `pod_01` có chữ ký viết tay và được gắn `has_handwriting=true`. Trace của lần chạy là `0b3d96a9efb744b5`.
+
+![Overlay của pod_01](overlays/pod_01.png)
+
+Trong `raw_response`, model cho biết phiếu giao hàng có chữ ký người nhận và chọn `APPROVE`, khớp với gold. Box gold `[220, 621, 556, 725]` khoanh vùng chữ ký ở gần cuối phiếu. Box dự đoán `[145, 137, 823, 872]` bao gần như toàn bộ phiếu, nên IoU chỉ đạt **0.0701**.
+
+Ca này cho thấy lỗi định vị bằng chứng. Model nhận ra có chữ ký, nhưng vùng model trả về rộng hơn vùng chữ ký cần khoanh. Bảng sweep ở mục 3 đo trên ảnh thùng hàng hư hại, nên chưa có số liệu để kết luận đổi ngân sách pixel sẽ cải thiện box của `pod_01`.
 
 ## 8. Kết luận & hạn chế
 
