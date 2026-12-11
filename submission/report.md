@@ -13,7 +13,7 @@
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
 | Nguyễn Tuấn Dũng | TODO | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
-| TODO | TODO | Data & Probe Lead | TODO |
+| Vũ Xuân Bách | 2A202603803 | Data & Probe Lead | Chuẩn bị 13 ảnh BYOD, che PII, gán nhãn `gold.jsonl` (Bước 1); hoàn thiện `src/lab25/geometry.py` (kể cả `wilson_ci`), `src/lab25/probe.py`; chạy Convention Probe & hoàn thiện `submission/converter.py` (Bước 3); mục 1–2 của `submission/report.md` |
 | TODO | TODO | Core Pipeline Lead | TODO |
 | Nguyễn Duy Mạnh | 2A202603806 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`, stress test (abstention + injection), tổng hợp `report.md` và rà soát QA |
 
