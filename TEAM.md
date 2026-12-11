@@ -50,9 +50,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## NguyenDuyManh-2A202603806
 
 - Vai trò: 4. Stress Test & QA Lead
-- Phần đã làm (file / commit): `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), chuẩn bị 6 ảnh stress test (`abstention` + `injection`), chạy `run_lab.py stress` (`submission/predictions_stress.jsonl`), tổng hợp `submission/report.md` và rà soát QA
-- Điều đã hiểu được: TODO
-- Khó khăn và cách xử lý: TODO
+- Phần đã làm (file / commit): `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), chuẩn bị 6 ảnh stress test (`abstention` và `injection`), chạy `run_lab.py stress`, `overlays`, `report` (`submission/predictions_stress.jsonl`), viết mục 5, 6, 8 của `submission/report.md`, code trước bonus B1 và BF (`src/lab25/bonus.py`), rà soát QA cấu trúc 11 mục trong `submission/`.
+- Điều đã hiểu được: Phân biệt Decision Accuracy với Strict Joint Pass khi model ra đúng quyết định nhưng khoanh vùng bằng chứng quá rộng; cách ghép prompt Zero-Trust, bộ dò injection riêng và `enforce_consistency` để giảm ASR; cách đọc khoảng tin cậy Wilson 95% trên mẫu nhỏ (`N=3`) và giữ chuỗi hash `raw_traces.jsonl` khi chạy model theo lượt.
+- Khó khăn và cách xử lý: Gặp lỗi build `matplotlib` và `openai` do `python` mặc định trỏ vào bản MSYS2, sau đó gặp lỗi 404/401 khi Colab khởi động lại đổi `VLM_API_KEY`. Đã xử lý bằng cách chuyển sang CPython 3.11 bản Windows để cài wheel `openai` và cập nhật key mới từ nhóm trưởng trước khi chạy `stress`.
 
 ## HoVaTen-MSSV
 
