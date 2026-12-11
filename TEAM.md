@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | Nguyễn Tuấn Dũng | TODO | Infra & Sweep Lead | Nhóm trưởng; lập `plan.md`, quản lý repo; host Colab T4 + ngrok (Bước 2); cài `find_sweet_spot` & chạy Token-Budget Sweep (Bước 4) |
 | 2 | Vũ Xuân Bách | 2A202603803 | Data & Probe Lead | Chuẩn bị 13 ảnh BYOD, che PII, gán nhãn `gold.jsonl` (Bước 1); hoàn thiện `src/lab25/geometry.py` (kể cả `wilson_ci`), `src/lab25/probe.py`; chạy Convention Probe & hoàn thiện `submission/converter.py` (Bước 3); mục 1–2 của `submission/report.md` |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
+| 3 | Đỗ Triệu Đức Phương | 2A202603843 | Core Pipeline Lead | Viết `enforce_consistency`, `norm1000_to_pixels` và `draw_overlay`; hỗ trợ kiểm tra box; phụ trách chạy `main`, tạo overlay và viết mục 4 (IoU/Decision), mục 7 (ca chữ viết tay) của báo cáo |
 | 4 | Nguyễn Duy Mạnh | 2A202603806 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`, stress test (abstention + injection), tổng hợp `report.md` và rà soát QA |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
@@ -39,6 +39,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit): `submission/images/` (7 ảnh `probe`/`sweep`/`main`), `submission/gold.jsonl`, `src/lab25/geometry.py`, `src/lab25/probe.py`, `submission/convention_probe.json`, `submission/converter.py`, mục 1–2 của `submission/report.md`
 - Điều đã hiểu được: Cách chuẩn hóa ảnh (EXIF/PII) và gán gold box trước khi gọi model; vì sao phải đo thực tế quy ước tọa độ (`scale × order`) qua Convention Probe thay vì đoán; cách tính IoU, kiểm tra tính nhất quán prediction và khoảng tin cậy Wilson 95% cho mẫu nhỏ.
 - Khó khăn và cách xử lý: Gặp conflict ở `TEAM.md` khi rebase từ nhóm và phải đồng bộ lượt ghi chuỗi hash `raw_traces.jsonl`; đã xử lý bằng cách gộp sạch thông tin các thành viên, tách bước đo tọa độ bằng lưới pixel để gold box chính xác (probe đạt `mean_iou = 0.8619`) và xóa `submission/__pycache__` trước khi push.
+
+## DoTrieuDucPhuong-2A202603843
+
+- Vai trò: 3. Core Pipeline Lead
+- Phần đã làm (file / commit): `src/lab25/pipeline.py` (`enforce_consistency`), `src/lab25/overlay.py` (`norm1000_to_pixels`, `draw_overlay`), hỗ trợ kiểm tra `box_errors` và chạy thử luồng `main` → `overlays` với model giả. Commit `d4b43e5`.
+- Điều đã hiểu được: Cách chuẩn hóa quyết định và chuyển sang `ABSTAIN` khi thiếu box hợp lệ, cách đổi tọa độ 0–1000 sang pixel để đối chiếu box dự đoán với gold, và vì sao cần đánh giá IoU riêng với độ chính xác quyết định.
+- Khó khăn và cách xử lý: Gặp conflict ở `geometry.py` vì TV2 và TV3 cùng sửa `box_errors`. Khi rebase, giữ bản của TV2, áp dụng lại phần pipeline và overlay của TV3, rồi chạy lại 6 test liên quan.
 
 ## NguyenDuyManh-2A202603806
 
