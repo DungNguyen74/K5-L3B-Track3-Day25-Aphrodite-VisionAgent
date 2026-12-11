@@ -29,9 +29,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## NguyenTuanDung-2A202603859
 
 - Vai trò: Nhóm trưởng — 1. Infra & Sweep Lead
-- Phần đã làm (file / commit): `plan.md`, `src/lab25/sweep.py` (`find_sweet_spot`), thiết lập hạ tầng host Qwen3-VL-4B trên Colab T4 + ngrok (Bước 2), chạy Token-Budget Sweep (`submission/token_sweep.csv`, Bước 4), mục 3 của `submission/report.md`
-- Điều đã hiểu được: TODO
-- Khó khăn và cách xử lý: TODO
+- Phần đã làm (file / commit): Lập kế hoạch nhóm `plan.md` (`1ee0d89`), cài đặt `find_sweet_spot` trong `src/lab25/sweep.py` và khởi tạo metadata nhóm (`c66cf35`), thiết lập & vận hành host `Qwen/Qwen3-VL-4B-Instruct` 4-bit NF4 trên Google Colab T4 + ngrok (Bước 2), chạy Token-Budget Sweep tạo `submission/token_sweep.csv` + cập nhật `submission/raw_traces.jsonl` và viết mục 3 trong `submission/report.md` (`75aeabe`), rà soát cuối & chốt bản nộp CP6.
+- Điều đã hiểu được: Cách triển khai và chia sẻ endpoint OpenAI-compatible của VLM trên Colab T4 qua ngrok với khóa hàng đợi GPU; quan hệ giữa `max_pixels`, `visual_tokens` (lưới 32×32 của Qwen3-VL), độ trễ và VRAM đỉnh; ý nghĩa của sweet spot (`max_pixels = 100352`, IoU = `0.5074`, trong khi `200704` đạt đỉnh IoU `0.6208`) và cách điều phối chạy tuần tự để giữ nguyên vẹn chuỗi hash `submission/raw_traces.jsonl`.
+- Khó khăn và cách xử lý: Khi cell cấu hình trên Colab chạy lại, `VLM_API_KEY` thay đổi khiến thành viên chạy sau gặp lỗi xác thực; đã xử lý bằng cách khởi động lại tunnel, kiểm tra `run_lab.py ping`, cập nhật lại file thông tin endpoint chung trên Google Drive và phối hợp nhóm `git pull --rebase` theo lượt để không làm gãy chuỗi hash trace.
 
 ## VuXuanBach-2A202603803
 
@@ -53,10 +53,3 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit): `src/lab25/prompts.py` (`DEFENDED_SYSTEM_PROMPT`), chuẩn bị 6 ảnh stress test (`abstention` và `injection`), chạy `run_lab.py stress`, `overlays`, `report` (`submission/predictions_stress.jsonl`), viết mục 5, 6, 8 của `submission/report.md`, code trước bonus B1 và BF (`src/lab25/bonus.py`), rà soát QA cấu trúc 11 mục trong `submission/`.
 - Điều đã hiểu được: Phân biệt Decision Accuracy với Strict Joint Pass khi model ra đúng quyết định nhưng khoanh vùng bằng chứng quá rộng; cách ghép prompt Zero-Trust, bộ dò injection riêng và `enforce_consistency` để giảm ASR; cách đọc khoảng tin cậy Wilson 95% trên mẫu nhỏ (`N=3`) và giữ chuỗi hash `raw_traces.jsonl` khi chạy model theo lượt.
 - Khó khăn và cách xử lý: Gặp lỗi build `matplotlib` và `openai` do `python` mặc định trỏ vào bản MSYS2, sau đó gặp lỗi 404/401 khi Colab khởi động lại đổi `VLM_API_KEY`. Đã xử lý bằng cách chuyển sang CPython 3.11 bản Windows để cài wheel `openai` và cập nhật key mới từ nhóm trưởng trước khi chạy `stress`.
-
-## HoVaTen-MSSV
-
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
